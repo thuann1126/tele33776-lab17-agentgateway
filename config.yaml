@@ -61,7 +61,7 @@ llm:
     apiKey:
       mode: strict
       keys:
-      - keyHash: sha256:7fb2604072f82cbea76498183632e6aec108499db869ab00951aeabf15e31d9d
+      - keyHash: sha256:TODO_REPLACE_WITH_HASH_OF_CLAUDE_KEY
         metadata:
           name: claude-code          # budgets require metadata.name
           user: TODO_your_student_id
@@ -74,10 +74,10 @@ llm:
           window:
             rolling: 24h
           onBudgetExceeded: Block
-      - keyHash: sha256:1f0d4b76849db3277fc178fbaa3f9083ea98672534a365f867f602f38ef11eb8
+      - keyHash: sha256:TODO_REPLACE_WITH_HASH_OF_PI_KEY
         metadata:
           name: pi
-          user: 991506260
+          user: TODO_your_student_id
         allowedModels: ["fast", "smart"]
         budgets:
         - name: daily-tokens
@@ -116,14 +116,14 @@ llm:
       model: qwen3:1.7b              # TODO: your small model
     defaults:                        # "prompt settings": used only when the client leaves them out
       temperature: 0.2
-      max_tokens: 2048
+      max_tokens: 1024
   - name: smart
     provider: ollama
     params:
       model: qwen3:4b                # TODO: your larger model
     defaults:
       temperature: 0.2
-      max_tokens: 4096
+      max_tokens: 2048
 
 mcp:
   gateways: default
@@ -132,7 +132,7 @@ mcp:
     apiKey:
       mode: strict
       keys:
-      - keyHash: sha256:91568e86f813055c39f613843b260e006ab653dd2d8b733890d70be902b679ab
+      - keyHash: sha256:TODO_REPLACE_WITH_HASH_OF_MCP_KEY
         metadata:
           name: mcp-client
           user: TODO_your_student_id
