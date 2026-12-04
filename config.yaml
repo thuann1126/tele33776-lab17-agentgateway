@@ -66,21 +66,27 @@ llm:
           name: claude-code          # budgets require metadata.name
           user: 991506260
         allowedModels: ["fast", "smart"]
+        budgets:
+          - name: daily-limit
+            limit:
+              unit: Tokens
+              amount: 2048
+            window:
+              rolling: 24h
+            onBudgetExceeded: Block
       - keyHash: sha256:aeab54fdf79947f154f4653a9890062a572adb94f2d9dcde778dfd208a59260d
         metadata:
           name: pi
           user: 991506260
-        allowedModels: ["fast", "smart"]
+        allowedModels: ["fast", "smart"] # PII protection: mask before the model sees the prompt, and mask the answer on the way back.
         budgets:
-        - name: daily-tokens
-          limit:
-            unit: Tokens
-            amount: 100
-          window:
-            rolling: 24h
-          onBudgetExceeded: Block
-
-    # PII protection: mask before the model sees the prompt, and mask the answer on the way back.
+          - name: daily-limit
+            limit:
+              unit: Tokens
+              amount: 100
+            window:
+              rolling: 24h
+            onBudgetExceeded: Block
     guardrails:
       request:
       - regex:
