@@ -67,26 +67,26 @@ llm:
           user: 991506260
         allowedModels: ["fast", "smart"]
         budgets:
-          - name: daily-limit
-            limit:
-              unit: Tokens
-              amount: 2048
-            window:
-              rolling: 24h
-            onBudgetExceeded: Block
+        - name: daily-usd
+          limit:
+            unit: USD                # priced with your made-up model costs
+            amount: 0.25
+          window:
+            rolling: 24h
+          onBudgetExceeded: Block
       - keyHash: sha256:aeab54fdf79947f154f4653a9890062a572adb94f2d9dcde778dfd208a59260d
         metadata:
           name: pi
           user: 991506260
         allowedModels: ["fast", "smart"] # PII protection: mask before the model sees the prompt, and mask the answer on the way back.
         budgets:
-          - name: daily-limit
-            limit:
-              unit: Tokens
-              amount: 100
-            window:
-              rolling: 24h
-            onBudgetExceeded: Block
+        - name: daily-tokens
+          limit:
+            unit: Tokens
+            amount: 500000
+          window:
+            rolling: 24h
+          onBudgetExceeded: Block
     guardrails:
       request:
       - regex:
