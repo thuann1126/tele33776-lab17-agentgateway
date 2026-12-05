@@ -65,6 +65,7 @@ llm:
         allowedModels:
         - fast
         - smart
+        - super
         budgets:
         - name: daily-limit
           limit:
