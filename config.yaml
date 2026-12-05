@@ -120,6 +120,13 @@ llm:
     defaults:
       temperature: 0.2
       max_tokens: 32000
+  - name: super
+    provider: ollama
+    params:
+      model: qwen3.5:12b
+    defaults:
+      temperature: 0.2
+      max_tokens: 32000
 
 mcp:
   gateways: default
