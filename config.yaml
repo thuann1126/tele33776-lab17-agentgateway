@@ -81,6 +81,7 @@ llm:
         allowedModels:
         - fast
         - smart
+        - super
         budgets:
         - name: daily-tokens
           limit:
