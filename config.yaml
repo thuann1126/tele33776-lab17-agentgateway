@@ -55,30 +55,31 @@ ui:
 llm:
   gateways: default
   policies:
-    # Virtual keys. Clients send "Authorization: Bearer <virtual key>".
-    # Store ONLY the SHA-256 hash of each key here, never the raw key:
-    # scripts/hash-key.sh prints the sha256 hash of a key.
     apiKey:
       mode: strict
       keys:
       - keyHash: sha256:f279a5b1dad0e7e6e9fa9ca038130234f1c522e19a3f652c8c54f1e581394455
         metadata:
-          name: claude-code          # budgets require metadata.name
+          name: claude-code
           user: 991506260
-        allowedModels: ["fast", "smart"]
+        allowedModels:
+        - fast
+        - smart
         budgets:
-        - name: daily-usd
+        - name: daily-limit
           limit:
-            unit: USD                # priced with your made-up model costs
-            amount: 0.25
+            unit: USD
+            amount: 5
           window:
             rolling: 24h
-          onBudgetExceeded: Block
+          onBudgetExceeded: Audit
       - keyHash: sha256:aeab54fdf79947f154f4653a9890062a572adb94f2d9dcde778dfd208a59260d
         metadata:
           name: pi
           user: 991506260
-        allowedModels: ["fast", "smart"] # PII protection: mask before the model sees the prompt, and mask the answer on the way back.
+        allowedModels:
+        - fast
+        - smart
         budgets:
         - name: daily-tokens
           limit:
@@ -104,24 +105,21 @@ llm:
           - builtin: ssn
           - builtin: email
           - builtin: phoneNumber
-
-  # Two models that your harness can choose between. `name` is what the client asks for;
-  # `params.model` is the Ollama model tag that actually runs.
   models:
   - name: fast
     provider: ollama
     params:
-      model: qwen3:1.7b              # TODO: your small model
-    defaults:                        # "prompt settings": used only when the client leaves them out
+      model: qwen3:1.7b
+    defaults:
       temperature: 0.2
-      max_tokens: 1024
+      max_tokens: 32000
   - name: smart
     provider: ollama
     params:
-      model: qwen3:4b                # TODO: your larger model
+      model: qwen3:4b
     defaults:
       temperature: 0.2
-      max_tokens: 2048
+      max_tokens: 32000
 
 mcp:
   gateways: default
