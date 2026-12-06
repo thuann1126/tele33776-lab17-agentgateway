@@ -15,17 +15,29 @@
 #   https://agentgateway.dev/schema/config  and  https://github.com/agentgateway/agentgateway/blob/v1.7.0/schema/config.md
 
 config:
-  # SQLite database: powers the UI Analytics, Logs and Costs pages and stores budget usage.
   database:
     url: sqlite://./data/agentgateway.db
-  # Process logs (stdout). json is easier to search and screenshot.
   logging:
     level: info
     format: json
-  # Made-up prices for your LOCAL models (USD per 1M tokens). See costs/local-model-costs.json.
   modelCatalog:
   - file: ./costs/local-model-costs.json
-  # Shows who sent each request on the UI Analytics and Logs pages.
+  - inline:
+      providers:
+        Ollama:
+          models:
+            fast:
+              rates:
+                input: '1'
+                output: '2.00'
+                cacheRead: '0.025'
+                cacheWrite: '0.3'
+            smart:
+              rates:
+                input: '3'
+                output: '6.00'
+                cacheRead: '0.075'
+                cacheWrite: '0.9'
   standardAttributes:
     user: apiKey.user
 
