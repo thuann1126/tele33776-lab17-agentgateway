@@ -97,6 +97,26 @@ llm:
           - builtin: ssn
           - builtin: email
           - builtin: phoneNumber
+      - regex:
+          action: reject
+          rules:
+          - pattern: (?i)ignore (all )?previous instructions
+        rejection:
+          body: The request was rejected due to inappropriate content.
+          status: 403
+      - regex:
+          action: reject
+          rules:
+          - pattern: (?i)password\s*[=:]\s*\S+
+          - pattern: github_pat_[A-Za-z0-9_]{20,}
+          - pattern: ghp_[A-Za-z0-9]{36}
+          - pattern: AGW_CLAUDE_KEY_[A-Za-z0-9_]{20,}
+          - pattern: AGW_PI_KEY_[A-Za-z0-9_]{20,}
+          - pattern: AGW_MCP_KEY_[A-Za-z0-9_]{20,}
+          - pattern: SESSION_KEY_[A-Za-z0-9_]{20,}
+        rejection:
+          body: The request was rejected due to containing sensitive information.
+          status: 403
       response:
       - regex:
           action: mask
